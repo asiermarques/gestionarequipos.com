@@ -1,0 +1,19 @@
+{{ define "main" }}
+
+<section id="herramientas" class="tools-section">
+    <div class="container">
+        <div class="section-header">
+            <h1>Herramientas</h1>
+            <p class="section-desc">Para usar <strong>con tu equipo</strong>, gratis y directamente en el navegador.</p>
+        </div>
+        <div class="tools-list">
+            {{ range $i, $tool := (where .Site.RegularPages "Type" "tool").ByWeight }}
+            {{ partial "resources/tool-item.html" (dict "page" $tool "index" (add $i 1)) }}
+            {{ end }}
+        </div>
+    </div>
+</section>
+
+{{ partial "newsletter.html" . }}
+
+{{ end }}

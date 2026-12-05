@@ -1,0 +1,33 @@
+{{ define "main" }}
+
+<section id="resource-detail" class="is-tool">
+    <div class="container">
+        <p><a href="/herramientas/" class="back">← volver a las herramientas</a></p>
+        <div class="row gx-lg-5 align-items-start">
+            <div class="col-12 col-lg-6 resource-cover">
+                <a href="{{ .Params.link }}" class="tool-preview" tabindex="-1" aria-hidden="true">
+                    {{ with resources.Get .Params.image }}
+                    {{ with .Resize (printf "%dx webp q70 lanczos" .Width) }}
+                    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt=""/>
+                    {{ end }}
+                    {{ end }}
+                </a>
+            </div>
+            <div class="col-12 col-lg-6">
+                <span class="resource-label">Herramienta</span>
+                <h1>{{ .Title }}</h1>
+                {{ with .Params.uses }}<p class="authors-line">Para {{ delimit (apply . "lower" ".") ", " " y " }}</p>{{ end }}
+                {{ with .Params.link }}
+                <a href="{{ . }}" class="resource-link">Abrir la herramienta <span aria-hidden="true">→</span></a>
+                {{ end }}
+                <div class="description">
+                    {{ .Content }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{ partial "newsletter.html" . }}
+
+{{ end }}

@@ -20,7 +20,8 @@
             <nav class="site-nav" role="navigation">
                 <ul>
                     <li><a href="/#libro">El Libro</a></li>
-                    <li><a href="/recursos" class="{{ if eq .RelPermalink "/recursos/" }}active{{ end }}">Recursos</a></li>
+                    <li><a href="/biblioteca/" class="{{ if hasPrefix .RelPermalink "/biblioteca/" }}active{{ end }}">Biblioteca</a></li>
+                    <li><a href="/herramientas/" class="{{ if hasPrefix .RelPermalink "/herramientas/" }}active{{ end }}">Herramientas</a></li>
                     <li><a href="#autor">El Autor</a></li>
                     <li class="nav-cta"><a href="https://newsletter.gestionarequipos.com/" title="Newsletter">La Newsletter →</a></li>
                 </ul>

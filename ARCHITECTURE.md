@@ -27,6 +27,7 @@ Build command: `git submodule update --init --recursive && ./tools/build.sh && h
 assets/
   img/                  # Source images (logo, favicons, author, book covers)
     resources/          # Book cover images
+    tools/              # Tool screenshots (landscape)
   scss/
     main.scss           # Entry point — tokens, Bootstrap import + all partials
     header.scss
@@ -34,18 +35,24 @@ assets/
     newsletter.scss
     autor.scss
     resources.scss
+    tools.scss          # /herramientas/ page + tool detail
     footer.scss
 content/
-  recursos/
+  biblioteca/
     _index.md           # Library landing (layout = 'resources')
     *.md                # One file per book/resource
+  herramientas/
+    _index.md           # Tools landing (layout = 'tools')
+    *.md                # One file per tool (type = "tool")
 layouts/
   _default/
     baseof.html         # Base template
     home.html           # Homepage
-    resources.html      # /recursos/ list page
+    resources.html      # /biblioteca/ list page (Biblioteca)
+    tools.html          # /herramientas/ list page
     resource.html       # Single resource detail
     book.html           # Single book detail (same pattern as resource)
+    tool.html           # Single tool detail (same shell, landscape screenshot)
     taxonomy.html       # Taxonomy fallback
   partials/
     head.html
@@ -60,6 +67,7 @@ layouts/
     resources-summary.html  # Latest 4 books (used on homepage)
     resources/
       book-item.html    # Reusable book card component
+      tool-item.html    # Tool row (screenshot + text + CTA), used on /herramientas/
 static/
   file/
     valve.es.2012.pdf   # Downloadable PDF
@@ -123,9 +131,30 @@ image = "img/resources/cover.png"
 
 Template: `layouts/_default/resource.html`
 
+### Tool (`type = "tool"`)
+
+A web tool from `tools/`, presented in its own section. The file goes in `content/herramientas/`; its page lives at
+`/herramientas/<slug>/` (detail: what it is and how to use it) and `link` points to the tool itself, served from
+`static/<name>/`.
+```toml
++++
+title = "Tablero de motivadores"
+type = "tool"
+layout = "tool"
+link = "/motivadores/"                 # the tool's URL
+image = "img/tools/motivadores.png"    # landscape screenshot of the tool
+description = "..."                    # card text + meta description
+uses = ["One-to-ones", "Retrospectivas"]  # tags on the card; "Para …" line on the detail
+weight = 1                             # order on /herramientas/
++++
+```
+
+Template: `layouts/_default/tool.html`. Listed on `/herramientas/` (`content/herramientas/_index.md`,
+`layout = 'tools'`), ordered by `weight`. JSON-LD: `WebApplication`, breadcrumb Inicio › Herramientas.
+
 ### Section index
 
-`content/recursos/_index.md`:
+`content/biblioteca/_index.md`:
 ```toml
 +++
 title = 'Biblioteca de recursos'
@@ -141,9 +170,11 @@ layout = 'resources'
 baseof.html
   └─ {{ block "main" . }}
        ├─ home.html          → partials: libro, resources-summary, newsletter
-       ├─ resources.html     → ranges all books, uses book-item partial
+       ├─ resources.html     → all books (book-item partial)
+       ├─ tools.html         → all tools (tool-item partial)
        ├─ book.html          → single book detail
-       └─ resource.html      → single resource detail
+       ├─ resource.html      → single resource detail
+       └─ tool.html          → single tool detail
 
 partials always loaded:
   head.html → head/meta.html + head/schema.html + head/css.html
@@ -151,10 +182,11 @@ partials always loaded:
   footer.html (author bio + site footer)
 ```
 
-`book.html` and `resource.html` share one layout shell (`#resource-detail`): a
+`book.html`, `resource.html` and `tool.html` share one layout shell (`#resource-detail`): a
 `.resource-cover` column + a content column with `.resource-label`, an `<h1>`
 title, `.authors-line`, and `.description`. `resource.html` adds a `.resource-link`
-button when the front matter has a `link`. Keep these class names — the styling in
+button when the front matter has a `link`; `tool.html` adds `.is-tool` to the section (wider landscape preview,
+CTA before the description). Keep these class names — the styling in
 `resources.scss` depends on them, and the `<h1>` is the page's only top-level heading.
 
 ---
@@ -224,12 +256,12 @@ All images go through Hugo's image pipeline. Standard pattern:
 
 ## Adding a new book
 
-1. Create `content/recursos/slug.md` with the front matter above (`type = "book"`, `layout = "book"`)
+1. Create `content/biblioteca/slug.md` with the front matter above (`type = "book"`, `layout = "book"`)
 2. Drop the cover image into `assets/img/resources/`
 3. Reference it as `image = "img/resources/filename.ext"` in front matter
 4. Body content is free Markdown — appears as the book description
 
-To create via CLI: `hugo new recursos/slug.md` (uses `archetypes/default.md`).
+To create via CLI: `hugo new biblioteca/slug.md` (uses `archetypes/default.md`).
 
 ---
 
@@ -258,7 +290,9 @@ To create via CLI: `hugo new recursos/slug.md` (uses `archetypes/default.md`).
 
 ## Navigation
 
-Hardcoded in `layouts/partials/header.html`. To add a nav item, edit that file directly. Active state is detected via `{{ if eq .RelPermalink "/" }}` style comparisons.
+Hardcoded in `layouts/partials/header.html` (El Libro, Biblioteca → `/biblioteca/`, Herramientas → `/herramientas/`,
+El Autor, Newsletter); the footer repeats the same links in `footer.html`. To add a nav item, edit both files. Active
+state is detected with `hasPrefix .RelPermalink "/biblioteca/"`, so it also lights up on detail pages.
 
 ---
 
@@ -282,6 +316,8 @@ To add a tool:
 1. Create `tools/<name>/` with a `package.json` and a `build` script that outputs `dist/` with relative asset paths.
 2. Add `/static/<name>/` to `.gitignore`.
 3. Optionally add an immutable `Cache-Control` header for `/<name>/assets/*` in `netlify.toml`.
+4. Present it in the site: add a screenshot to `assets/img/tools/` and a `content/herramientas/<slug>.md` with
+   `type = "tool"` (see *Content model*). It then shows up on `/herramientas/`.
 
 ---
 
@@ -292,3 +328,6 @@ Netlify reads `netlify.toml`. No CI secrets needed. Pushes to `main` trigger a d
 Submodule must be initialized: the build command handles this with `git submodule update --init --recursive`.
 
 The build also needs Node (`NODE_VERSION = "22"` in `netlify.toml`) for `tools/build.sh`.
+
+Redirects also live in `netlify.toml`: the library moved from `/recursos/` to `/biblioteca/`, so `/recursos` and
+`/recursos/*` answer with a 301 to the same path under `/biblioteca/`. Never reuse `/recursos/` for new content.

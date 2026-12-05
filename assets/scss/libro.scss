@@ -3,6 +3,10 @@
 // destaca como objeto. Título en Mulish Black (eco de Avenir Black) con la tinta
 // azul de la portada, subtítulo serif Crimson Pro (eco de Minion) y terracota
 // como acento, igual que en el resto del sitio.
+// Medida del bloque de texto del hero en escritorio: badge y descripción la
+// ocupan, y el título se dimensiona para medir exactamente lo mismo.
+$hero-measure: 36rem;
+
 section#libro {
   position: relative;
   overflow: hidden;
@@ -16,7 +20,7 @@ section#libro {
   @include media-breakpoint-up(lg) {
     display: flex;
     align-items: center;
-    min-height: calc(100svh - 92px); // 92px = cabecera de home (logo de 54px)
+    min-height: calc(100svh - 88px); // 88px = cabecera en escritorio (logo de 60px)
     padding: clamp(2rem, 5svh, 4rem) 0 clamp(3.5rem, 8svh, 6rem);
   }
 
@@ -40,18 +44,19 @@ section#libro {
     margin: 0 0 1rem;
     font-family: $font-display;
     font-weight: 900;
-    // El título mide ≈6.2em de ancho (tracking incluido): cada tamaño cabe en
-    // el ancho de columna de su breakpoint.
+    // "EFECTIVOS" mide 6.1em de tinta (6.16em con el tracking final, que el
+    // margen negativo descuenta): el tamaño se fija para que su borde derecho
+    // caiga donde termina el texto de debajo, no más allá.
     font-size: clamp(2.6rem, 12.5vw, 5.1rem);
     line-height: 0.9;
     letter-spacing: 0.06em;
+    margin-right: -0.06em;
     text-transform: uppercase;
     color: $navy;
 
-    @include media-breakpoint-up(md)  { font-size: 6.6rem; }
-    @include media-breakpoint-up(lg)  { font-size: 5.3rem; margin-bottom: 1.25rem; }
-    @include media-breakpoint-up(xl)  { font-size: 6.3rem; }
-    @include media-breakpoint-up(xxl) { font-size: 6.9rem; }
+    @include media-breakpoint-up(md)  { font-size: 5.9rem; }  // = $hero-measure
+    @include media-breakpoint-up(lg)  { font-size: 5.45rem; margin-bottom: 1.25rem; } // = ancho de columna (≈536px)
+    @include media-breakpoint-up(xl)  { font-size: $hero-measure / 6.1; }
   }
 
   // ─── Subtítulo serif (voz de la cubierta) ──────────────────────────
@@ -96,7 +101,7 @@ section#libro {
     @include media-breakpoint-up(lg) {
       display: flex;
       width: 100%;
-      max-width: 36rem;
+      max-width: $hero-measure;
     }
 
     .badge-text {
@@ -207,7 +212,7 @@ section#libro {
     margin-bottom: 1rem;
     max-width: 52ch;
 
-    @include media-breakpoint-up(lg) { max-width: 36rem; }
+    @include media-breakpoint-up(md) { max-width: $hero-measure; }
   }
 
   // ─── Portada como objeto sobre soporte de madera ───────────────────
@@ -276,7 +281,7 @@ section#libro {
   @include media-breakpoint-up(lg) {
     @media (max-height: 860px) {
       .libro-label   { margin-bottom: 1rem; }
-      .hero-title    { font-size: 5rem; margin-bottom: 0.9rem; }
+      .hero-title    { margin-bottom: 0.9rem; } // el tamaño no baja: debe medir lo que el texto
       .hero-subtitle { font-size: 1.8rem; line-height: 1.3; margin-bottom: 1.5rem; }
       .availability-badge { padding: 0.6rem 0.9rem; margin-bottom: 1.25rem; }
       .description   { font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.75rem; }
@@ -285,7 +290,7 @@ section#libro {
     // Portátiles de 768px de alto (≈650px útiles): un paso más.
     @media (max-height: 700px) {
       .libro-label   { margin-bottom: 0.75rem; }
-      .hero-title    { font-size: 4.2rem; margin-bottom: 0.7rem; }
+      .hero-title    { margin-bottom: 0.7rem; }
       .hero-subtitle { font-size: 1.55rem; margin-bottom: 1.1rem; }
       .availability-badge { margin-bottom: 1rem; }
       .description   { line-height: 1.6; }

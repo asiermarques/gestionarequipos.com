@@ -11,15 +11,20 @@ Idioma: español. Todo el contenido es original de Asier Marqués salvo las rese
 ## Páginas principales
 
 - [Inicio — el libro Efectivos y el autor](https://gestionarequipos.com/): Presentación del libro "Efectivos" de Asier Marqués y biografía del autor.
-- [Biblioteca de recursos](https://gestionarequipos.com/recursos/): Reseñas curadas de libros recomendados sobre gestión de equipos y liderazgo.
+- [Biblioteca](https://gestionarequipos.com/biblioteca/): Reseñas curadas de libros recomendados sobre gestión de equipos y liderazgo.
+- [Herramientas](https://gestionarequipos.com/herramientas/): Herramientas gratuitas para usar con el equipo, directamente en el navegador.
+
+## Herramientas
+
+- [Tablero de motivadores](https://gestionarequipos.com/motivadores/): Ordena nueve cartas de motivadores de menos a más importante, marca cuáles se cumplen hoy y guarda el resultado como un enlace. Para one-to-ones, onboarding y coaching. Explicación de uso: https://gestionarequipos.com/herramientas/tablero-de-motivadores/
 
 ## Recursos destacados (reseñas de libros)
 
-- [Drive — Daniel H. Pink](https://gestionarequipos.com/recursos/drive/): Motivación intrínseca: autonomía, maestría y propósito.
-- [Radical Candor — Kim Scott](https://gestionarequipos.com/recursos/radical-candor/): Feedback directo desde el cuidado personal.
-- [The Manager's Path — Camille Fournier](https://gestionarequipos.com/recursos/the-managers-path/): Trayectoria de liderazgo en ingeniería.
-- [Turn the Ship Around! — David Marquet](https://gestionarequipos.com/recursos/turn-the-ship-around/): Liderazgo basado en intención y autonomía.
-- [Management 3.0 — Jurgen Appelo](https://gestionarequipos.com/recursos/management-30/): Gestión ágil de equipos y organizaciones.
+- [Drive — Daniel H. Pink](https://gestionarequipos.com/biblioteca/drive/): Motivación intrínseca: autonomía, maestría y propósito.
+- [Radical Candor — Kim Scott](https://gestionarequipos.com/biblioteca/radical-candor/): Feedback directo desde el cuidado personal.
+- [The Manager's Path — Camille Fournier](https://gestionarequipos.com/biblioteca/the-managers-path/): Trayectoria de liderazgo en ingeniería.
+- [Turn the Ship Around! — David Marquet](https://gestionarequipos.com/biblioteca/turn-the-ship-around/): Liderazgo basado en intención y autonomía.
+- [Management 3.0 — Jurgen Appelo](https://gestionarequipos.com/biblioteca/management-30/): Gestión ágil de equipos y organizaciones.
 
 ## Contacto
 

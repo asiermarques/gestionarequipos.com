@@ -38,6 +38,7 @@ ul.nav.justify-content-center { display: none !important; }
     display: block;
 
     @include media-breakpoint-up(md) { height: 54px; }
+    @include media-breakpoint-up(lg) { height: 60px; }
   }
 }
 
@@ -146,7 +147,9 @@ ul.nav.justify-content-center { display: none !important; }
 }
 
 // ─── Desktop nav ──────────────────────────────────────────────────────────────
-@include media-breakpoint-up(md) {
+// Desde lg, el mismo corte en el que la portada del hero se pone al lado del
+// texto. Por debajo (portada bajo el texto) va el menú hamburguesa.
+@include media-breakpoint-up(lg) {
   .nav-toggle-label { display: none !important; }
 
   .site-nav {
@@ -167,6 +170,7 @@ ul.nav.justify-content-center { display: none !important; }
       align-items: center;
       gap: 0;
       width: auto;
+      padding: 0; // anula el relleno del desplegable móvil: si no, el menú queda por encima del centro del logo
     }
 
     li { width: auto; text-align: left; }
@@ -174,8 +178,8 @@ ul.nav.justify-content-center { display: none !important; }
 
     a {
       display: inline-block;
-      padding: 0.4rem 0.9rem;
-      font-size: 0.82rem;
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem;
       font-family: $font-family-base;
       font-weight: 700;
       letter-spacing: 0.05em;
@@ -188,8 +192,8 @@ ul.nav.justify-content-center { display: none !important; }
         content: '';
         position: absolute;
         bottom: -1px;
-        left: 0.9rem;
-        right: 0.9rem;
+        left: 1rem;
+        right: 1rem;
         height: 2px;
         background: $primary;
         transform: scaleX(0);
@@ -213,9 +217,9 @@ ul.nav.justify-content-center { display: none !important; }
       margin-top: 0;
       background: $primary;
       color: #fff;
-      padding: 0.45rem 1.2rem;
-      margin-left: 0.5rem;
-      font-size: 0.78rem;
+      padding: 0.55rem 1.3rem;
+      margin-left: 0.75rem;
+      font-size: 0.8rem;
       font-family: $font-family-base;
       text-transform: uppercase;
       font-weight: 700;
@@ -229,6 +233,6 @@ ul.nav.justify-content-center { display: none !important; }
 }
 
 // Show hamburger on mobile
-@include media-breakpoint-down(md) {
+@include media-breakpoint-down(lg) {
   .nav-toggle-label { display: flex; }
 }

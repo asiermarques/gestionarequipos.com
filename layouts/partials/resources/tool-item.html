@@ -1,0 +1,25 @@
+{{/* Ficha de herramienta. Contexto: dict "page" (la página de la herramienta) e "index" (posición, desde 1). */}}
+{{ $p := .page }}
+<article class="tool-item">
+    <a href="{{ $p.Params.link }}" class="tool-preview" tabindex="-1" aria-hidden="true">
+        {{ with resources.Get $p.Params.image }}
+        {{ with .Resize (printf "%dx webp q70 lanczos" .Width) }}
+        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy"/>
+        {{ end }}
+        {{ end }}
+    </a>
+    <div class="tool-body">
+        <span class="tool-index">Herramienta {{ printf "%02d" .index }}</span>
+        <h2 class="tool-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+        {{ with $p.Params.description }}<p class="tool-desc">{{ . }}</p>{{ end }}
+        {{ with $p.Params.uses }}
+        <ul class="tool-uses" aria-label="Para qué sirve">
+            {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        {{ end }}
+        <div class="tool-actions">
+            <a href="{{ $p.Params.link }}" class="tool-cta">Abrir la herramienta <span aria-hidden="true">→</span></a>
+            <a href="{{ $p.RelPermalink }}" class="tool-more">Cómo se usa</a>
+        </div>
+    </div>
+</article>

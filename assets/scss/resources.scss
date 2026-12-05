@@ -90,10 +90,7 @@ a.book-item {
 
   &:hover,
   &:focus-visible {
-    .cover-wrap {
-      box-shadow: 0 14px 36px rgba($navy-deep, 0.2);
-      &::after { opacity: 0; }      // revela el color real al interactuar
-    }
+    .cover-wrap { box-shadow: 0 14px 36px rgba($navy-deep, 0.2); }
     .cover-wrap img { transform: translateY(-4px); }
     .card-title { color: $primary; }
   }
@@ -107,20 +104,6 @@ a.book-item {
     aspect-ratio: 2 / 3; // portrait: taller than wide
     overflow: hidden;
     transition: box-shadow 0.32s ease;
-
-    // Duotono en reposo con el azul de la portada: tiñe la rejilla con la
-    // paleta del sitio sin perder la luminosidad de la imagen. Se desvanece al hover.
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: $navy-mid;
-      mix-blend-mode: color;
-      opacity: 0.92;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-      z-index: 1;
-    }
 
     img {
       width: 100%;

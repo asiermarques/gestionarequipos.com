@@ -25,7 +25,7 @@ Ambas familias son casi complementarias: el azul ordena, lo cálido da vida. Los
 |---|---|---|
 | `$navy-deep` | `#0a2238` | Fondo del footer, sombras (`rgba($navy-deep, …)`) |
 | `$navy` | `#17334c` | **Tinta.** Titulares, texto de marca, título del hero, menú. `$secondary` es un alias suyo |
-| `$navy-mid` | `#244b67` | **Superficies azules.** Índice `#libro-contenido`, tarjeta de `#newsletter`, botón `.resource-link`, duotono de la biblioteca |
+| `$navy-mid` | `#244b67` | **Superficies azules.** Índice `#libro-contenido`, tarjeta de `#newsletter`, botón `.resource-link`, página `/herramientas/` |
 | `$navy-light` | `#2c5e7f` | Luz central de la portada. Reservado para hover sobre superficies azules |
 | `$primary` (terracota) | `#aa4c26` | **Acento.** Calidez, lo humano del liderazgo |
 | `$terracotta-light` | `#c8694a` | Hover de enlaces sobre el footer |
@@ -66,6 +66,8 @@ Las secciones alternan fondos para crear ritmo vertical:
 hero #libro             → $terracotta-pale (tono claro de las piezas), plano: la portada azul destaca como objeto
 #libro-contenido        → azul de la portada ($navy-mid), plano: índice del libro por partes
 #resources-summary      → blanco (#fff) / #resources-detail → cream
+/biblioteca/ (Biblioteca)  → blanco
+/herramientas/          → $navy-mid (el "taller"), luego la newsletter
 #newsletter             → cream, con tarjeta interior $navy-mid (el mismo azul del índice)
 #autor                  → $terracotta-pale (cerámica lavada)
 .site-footer            → $navy-deep (el azul de la portada en su tono más oscuro), borde superior terracota de 3px
@@ -86,7 +88,7 @@ El **footer** (`$navy-deep`, borde superior terracota) cierra la página: tras l
 | Titulares (h1–h6) | **Aleo** (serif) | weight 700–800, `letter-spacing: -0.02em` en grandes |
 | Cuerpo | **Mulish** (sans) | `line-height: 1.75`, base ~1.05rem |
 | Labels / overline | Mulish | 0.68–0.7rem, weight 800, `letter-spacing: 0.18em`, mayúsculas, color terracota |
-| Título del libro (hero) | **Mulish 900** (`$font-display`) | Eco de Avenir Black de la cubierta. Mayúsculas, `$navy`, `letter-spacing: 0.06em`, `line-height: 0.9`. Tamaño fijado por breakpoint para que quepa en su columna (mide ≈6.2em de ancho); en pantallas bajas (≤ 860px y ≤ 700px de alto) se reduce para que el hero quepa entero. Solo para "EFECTIVOS" |
+| Título del libro (hero) | **Mulish 900** (`$font-display`) | Eco de Avenir Black de la cubierta. Mayúsculas, `$navy`, `letter-spacing: 0.06em`, `line-height: 0.9`. Su tinta mide 6.1em: el tamaño se fija para que **mida exactamente lo mismo que el texto de debajo** (`$hero-measure`, 36rem; en `lg`, el ancho de columna) y no sobresalga a la derecha. No se reduce en pantallas bajas: lo que se compacta ahí es el resto del texto. Solo para "EFECTIVOS" |
 | Subtítulo serif (hero), títulos y preguntas del índice | **Crimson Pro** (`$font-serif-cover`) | Eco de Minion Pro de la cubierta. "gestionar equipos" en cursiva terracota |
 
 Carga vía Google Fonts CDN (ver `head/css.html`). **Crimson Pro y Mulish 900 en mayúsculas son exclusivas del bloque del libro** (mundo de la portada); el resto del sitio mantiene Aleo + Mulish, en línea con el logotipo.
@@ -116,7 +118,8 @@ Mínimos para texto pequeño (< 1rem), todos ≥ 4.5:1 (AA):
 - **Sombras**: tintadas con el azul de la portada (`rgba($navy, …)` o `rgba($navy-deep, …)`), nunca negro.
 - **Marcos decorativos**: bloque `$tile` (madera de las piezas) desplazado tras la portada (`#libro .cover-frame::before`, medido sobre la portada para que la acompañe cuando se reduce) y marco con borde tras la foto del autor. Patrón de "objeto sobre soporte".
 - **Hover de portada/foto**: `translateY(-6px)` con transición suave.
-- **Duotono azul en las tarjetas de la biblioteca** (`a.book-item .cover-wrap::after`): en reposo las portadas se tiñen de `$navy-mid`, el azul de la portada del libro, (`mix-blend-mode: color`, opacidad 0.92) para que la rejilla luzca cohesionada con la paleta y no como un collage de colores dispares. Al hover/focus el velo se desvanece y revela el color real de la portada, que sube `translateY(-4px)`. **Las portadas en la página de detalle (`#resource-detail`) van a todo color, sin duotono** — ahí la portada es protagonista, no parte de una rejilla.
+- **Fichas de herramienta** (`.tool-item`, en la página `$navy-mid` de `/herramientas/`): la captura apaisada de la herramienta va sobre el soporte de madera desplazado (`.tool-preview::before`, el mismo patrón de "objeto sobre soporte"), con el texto al lado. Sobre ese azul rigen las reglas de la excepción: labels, etiquetas de uso y enlace secundario en `$tile`; el terracota solo como relleno del botón "Abrir la herramienta". Con varias herramientas, las filas se separan con una línea `rgba($tile, 0.2)` y la captura alterna de lado en escritorio.
+- **Portadas de la biblioteca a todo color** (`a.book-item`): sin filtros ni velos; al hover/focus la portada sube `translateY(-4px)`, gana sombra tintada y el título pasa a terracota. Se probó un duotono `$navy-mid` para cohesionar la rejilla y se descartó: las portadas deben reconocerse.
 
 ---
 

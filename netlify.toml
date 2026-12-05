@@ -13,3 +13,14 @@ NODE_VERSION = "22"
   for = "/motivadores/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# La biblioteca vivía en /recursos/ (libros incluidos): redirección permanente a /biblioteca/ conservando la ruta.
+[[redirects]]
+  from = "/recursos"
+  to = "/biblioteca/"
+  status = 301
+
+[[redirects]]
+  from = "/recursos/*"
+  to = "/biblioteca/:splat"
+  status = 301
