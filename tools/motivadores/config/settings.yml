@@ -1,0 +1,11 @@
+# Ajustes del tablero de motivadores de gestionarequipos.com/motivadores/
+# Referencia: https://github.com/asiermarques/motivators-board#configuration
+
+title: Tablero de motivadores
+
+footer: |
+  Una herramienta de [Gestionar Equipos](https://gestionarequipos.com/) · Hecha por [Asier Marqués](https://asiermarques.com) ·
+  [Código en GitHub](https://github.com/asiermarques/motivators-board) ·
+  Inspirada en [Moving Motivators](https://management30.com/practice/moving-motivators/) de Management 3.0
+
+locale: es

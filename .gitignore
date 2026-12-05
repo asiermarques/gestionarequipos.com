@@ -2,3 +2,5 @@ public
 resources/_gen
 build
 .hugo_build.lock
+# Builds de tools/ (los genera tools/build.sh)
+/static/motivadores/

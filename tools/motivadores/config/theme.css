@@ -1,0 +1,38 @@
+/*
+ * Tema del tablero con la paleta de gestionarequipos.com (ver DESIGN.md en la raíz del sitio).
+ * Variables disponibles: https://github.com/asiermarques/motivators-board/blob/main/docs/DESIGN.md
+ */
+@import url("https://fonts.googleapis.com/css2?family=Aleo:wght@600;700;800&family=Mulish:wght@400;600;700;800&display=swap");
+
+:root {
+  --color-text: #1a232d;          /* $black */
+  --color-muted: #666b71;         /* rgba($black, 0.66) sobre cream */
+  --color-background: #faf8f5;    /* $cream */
+  --color-surface: #fff;
+  --color-line: #d6bcaf;          /* $tile-dark */
+  --color-link: #aa4c26;          /* $primary (terracota) */
+  --color-focus: #17334c;         /* $navy */
+
+  --color-board: #f3e8e2;         /* $terracotta-pale */
+  --color-board-edge: #e2d2c6;    /* $tile */
+  --color-board-text: #596979;    /* rgba($navy, 0.7) sobre $terracotta-pale */
+  --color-focus-board: #17334c;   /* $navy */
+
+  --color-card: #fff;
+  --color-card-text: #1a232d;     /* $black */
+  --color-card-muted: #666b71;
+  --color-card-back: #244b67;     /* $navy-mid */
+
+  --color-accent: #aa4c26;        /* $primary: CTA principal */
+  --color-seal: #aa4c26;
+  --color-met: #244b67;           /* $navy-mid */
+  --color-unmet: #666b71;
+
+  --font-family: "Mulish", system-ui, sans-serif;
+  --font-display: "Aleo", Georgia, serif;
+
+  --radius-card: 0;
+  --radius-board: 0;
+  --radius-piece: 0;
+  --texture-board: none;
+}

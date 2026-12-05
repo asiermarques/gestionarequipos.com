@@ -1,7 +1,15 @@
 [build]
-command = "git submodule update --init --recursive && hugo --minify"
+# tools/build.sh construye las herramientas de tools/ en static/<nombre>/ antes de que Hugo genere el sitio.
+command = "git submodule update --init --recursive && ./tools/build.sh && hugo --minify"
 
 publish = "public"
 
 [build.environment]
 HUGO_VERSION = "0.134.1"
+NODE_VERSION = "22"
+
+# Vite pone un hash en el nombre de los ficheros de assets/ de cada herramienta: se pueden cachear para siempre.
+[[headers]]
+  for = "/motivadores/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
