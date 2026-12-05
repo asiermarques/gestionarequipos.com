@@ -10,11 +10,14 @@ section#libro {
   color: $navy;
   background: $terracotta-pale;
 
+  // En escritorio el hero ocupa exactamente la pantalla bajo la cabecera. El
+  // relleno escala con el alto del viewport para que en portátiles (≈780px
+  // útiles) quepa entero; la portada se limita en consecuencia (ver a.cover).
   @include media-breakpoint-up(lg) {
     display: flex;
     align-items: center;
-    min-height: calc(100svh - 81px); // 81px ≈ navbar sticky con logo grande de home
-    padding: 4rem 0 6rem;
+    min-height: calc(100svh - 92px); // 92px = cabecera de home (logo de 54px)
+    padding: clamp(2rem, 5svh, 4rem) 0 clamp(3.5rem, 8svh, 6rem);
   }
 
   .container { position: relative; z-index: 1; }
@@ -64,6 +67,7 @@ section#libro {
       font-style: italic;
       font-weight: 500;
       color: $primary;
+      white-space: nowrap; // "gestionar equipos" nunca se parte
     }
 
     @include media-breakpoint-up(lg) {
@@ -214,16 +218,21 @@ section#libro {
     justify-content: center;
     padding-top: 2.75rem;
 
-    @include media-breakpoint-up(lg) {
-      padding-top: 0;
-      position: relative;
+    @include media-breakpoint-up(lg) { padding-top: 0; }
+  }
 
+  // El soporte se mide sobre la portada, no sobre la columna: así acompaña al
+  // libro cuando este se reduce en pantallas bajas.
+  .cover-frame {
+    position: relative;
+
+    @include media-breakpoint-up(lg) {
       // Bloque del color de las piezas desplazado tras el libro (objeto sobre soporte).
       &::before {
         content: '';
         position: absolute;
         top: 1.75rem;
-        right: -1rem;
+        right: -2.5rem;
         bottom: -1.75rem;
         left: 2rem;
         background: $tile;
@@ -245,17 +254,41 @@ section#libro {
       max-width: 100%;
       width: auto;
       height: auto;
-      max-height: 680px;
+      // Alto disponible = viewport − cabecera − rellenos del hero − desplazamiento
+      // del soporte de madera. unquote: libsass no sabe evaluar min() con svh.
+      max-height: unquote("min(680px, calc(87svh - 8rem))");
       box-shadow:
         0 36px 70px rgba($navy, 0.28),
         0 10px 22px rgba($navy, 0.18);
 
-      @include media-breakpoint-up(xl) { max-height: 740px; }
+      @include media-breakpoint-up(xl) { max-height: unquote("min(740px, calc(87svh - 8rem))"); }
 
       @include media-breakpoint-down(lg) {
         max-height: 440px;
         margin: 0 auto;
       }
+    }
+  }
+
+  // ─── Pantallas bajas (portátiles) ─────────────────────────────────
+  // Con ≤ 860px de alto, el bloque de texto se compacta para que el hero
+  // completo (texto + portada + señal de scroll) entre sin hacer scroll.
+  @include media-breakpoint-up(lg) {
+    @media (max-height: 860px) {
+      .libro-label   { margin-bottom: 1rem; }
+      .hero-title    { font-size: 5rem; margin-bottom: 0.9rem; }
+      .hero-subtitle { font-size: 1.8rem; line-height: 1.3; margin-bottom: 1.5rem; }
+      .availability-badge { padding: 0.6rem 0.9rem; margin-bottom: 1.25rem; }
+      .description   { font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.75rem; }
+    }
+
+    // Portátiles de 768px de alto (≈650px útiles): un paso más.
+    @media (max-height: 700px) {
+      .libro-label   { margin-bottom: 0.75rem; }
+      .hero-title    { font-size: 4.2rem; margin-bottom: 0.7rem; }
+      .hero-subtitle { font-size: 1.55rem; margin-bottom: 1.1rem; }
+      .availability-badge { margin-bottom: 1rem; }
+      .description   { line-height: 1.6; }
     }
   }
 

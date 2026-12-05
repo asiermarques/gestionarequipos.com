@@ -71,6 +71,8 @@ hero #libro             → $terracotta-pale (tono claro de las piezas), plano: 
 .site-footer            → $navy-deep (el azul de la portada en su tono más oscuro), borde superior terracota de 3px
 ```
 
+En escritorio el hero ocupa exactamente la pantalla bajo la cabecera y debe verse **entero** (texto, portada y "Descubre el libro") incluso en portátiles: los rellenos y el alto de la portada escalan con el alto del viewport (`svh`), y el texto se compacta en pantallas bajas.
+
 El hero invierte la cubierta (piezas claras de fondo, título en la tinta azul `$navy`, soporte de madera tras el libro) para que la portada azul contraste; el índice entra en el azul de la cubierta. Se probó el hero en azul: la portada se fundía con el fondo. Mantén la alternancia y evita dos fondos iguales seguidos.
 
 El **footer** (`$navy-deep`, borde superior terracota) cierra la página: tras la cerámica de `#autor` el salto a oscuro da un cierre con peso. El azul del índice y el del footer son el mismo color en dos intensidades: enmarcan el contenido sin competir entre sí.
@@ -84,7 +86,7 @@ El **footer** (`$navy-deep`, borde superior terracota) cierra la página: tras l
 | Titulares (h1–h6) | **Aleo** (serif) | weight 700–800, `letter-spacing: -0.02em` en grandes |
 | Cuerpo | **Mulish** (sans) | `line-height: 1.75`, base ~1.05rem |
 | Labels / overline | Mulish | 0.68–0.7rem, weight 800, `letter-spacing: 0.18em`, mayúsculas, color terracota |
-| Título del libro (hero) | **Mulish 900** (`$font-display`) | Eco de Avenir Black de la cubierta. Mayúsculas, `$navy`, `letter-spacing: 0.06em`, `line-height: 0.9`. Tamaño fijado por breakpoint para que quepa en su columna (mide ≈6.2em de ancho). Solo para "EFECTIVOS" |
+| Título del libro (hero) | **Mulish 900** (`$font-display`) | Eco de Avenir Black de la cubierta. Mayúsculas, `$navy`, `letter-spacing: 0.06em`, `line-height: 0.9`. Tamaño fijado por breakpoint para que quepa en su columna (mide ≈6.2em de ancho); en pantallas bajas (≤ 860px y ≤ 700px de alto) se reduce para que el hero quepa entero. Solo para "EFECTIVOS" |
 | Subtítulo serif (hero), títulos y preguntas del índice | **Crimson Pro** (`$font-serif-cover`) | Eco de Minion Pro de la cubierta. "gestionar equipos" en cursiva terracota |
 
 Carga vía Google Fonts CDN (ver `head/css.html`). **Crimson Pro y Mulish 900 en mayúsculas son exclusivas del bloque del libro** (mundo de la portada); el resto del sitio mantiene Aleo + Mulish, en línea con el logotipo.
@@ -112,7 +114,7 @@ Mínimos para texto pequeño (< 1rem), todos ≥ 4.5:1 (AA):
 
 - **Sin esquinas redondeadas** por defecto: `$enable-rounded: false`, `$radius: 0`. Aspecto editorial/anguloso. Excepción puntual: el `border-radius: 6px` del `.availability-badge`.
 - **Sombras**: tintadas con el azul de la portada (`rgba($navy, …)` o `rgba($navy-deep, …)`), nunca negro.
-- **Marcos decorativos**: bloque `$tile` (madera de las piezas) desplazado tras la portada (`#libro .cover-col::before`) y marco con borde tras la foto del autor. Patrón de "objeto sobre soporte".
+- **Marcos decorativos**: bloque `$tile` (madera de las piezas) desplazado tras la portada (`#libro .cover-frame::before`, medido sobre la portada para que la acompañe cuando se reduce) y marco con borde tras la foto del autor. Patrón de "objeto sobre soporte".
 - **Hover de portada/foto**: `translateY(-6px)` con transición suave.
 - **Duotono azul en las tarjetas de la biblioteca** (`a.book-item .cover-wrap::after`): en reposo las portadas se tiñen de `$navy-mid`, el azul de la portada del libro, (`mix-blend-mode: color`, opacidad 0.92) para que la rejilla luzca cohesionada con la paleta y no como un collage de colores dispares. Al hover/focus el velo se desvanece y revela el color real de la portada, que sube `translateY(-4px)`. **Las portadas en la página de detalle (`#resource-detail`) van a todo color, sin duotono** — ahí la portada es protagonista, no parte de una rejilla.
 
