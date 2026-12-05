@@ -1,16 +1,27 @@
 // ─── Design tokens ────────────────────────────────────────────────────────────
-$black:              #1a1a1a;
-$primary:            #aa4c26;   // terracotta
-$secondary:          #1B2E4B;   // dark navy
-$white:              #f7f6f7;   // off-white
-$tile:               #ecdad2;   // cerámica rosada de las piezas del tangram (portada)
+// Dos familias y nada más, ambas sacadas de la portada:
+//   · Azul (tono ≈208°): el fondo de la cubierta. Estructura y autoridad.
+//   · Cálidos (tono ≈17–25°): terracota (acento) y la madera de las piezas.
+// Son casi complementarios: el azul ordena, lo cálido da vida.
+
+// Azul de la portada — una sola rampa, del más oscuro al más claro
+$navy-deep:          #0a2238;   // footer, sombras
+$navy:               #17334c;   // tinta: titulares, texto de marca, título del hero
+$navy-mid:           #244b67;   // superficies azules: índice, tarjeta newsletter, botón, duotono
+$navy-light:         #2c5e7f;   // luz central de la portada: hover sobre superficies azules
+
+// Cálidos — terracota (acento) y madera de las piezas (atmósfera)
+$primary:            #aa4c26;   // terracota: acento
+$terracotta-light:   #c8694a;   // terracota para hover sobre fondos oscuros
+$tile:               #e2d2c6;   // madera clara de las piezas del tangram
 $tile-dark:          #d6bcaf;   // cara en sombra de la pieza / bordes sobre tile
-$paper:              #fdfcfb;   // blanco de la portada (hero)
-$cream:              #faf8f5;
-$navy-cover:         #0b3a5e;   // azul tinta del título de la portada
-$navy-deep:          #0a2238;
-$terracotta-light:   #c8694a;
-$terracotta-pale:    #f3e8e2;
+$terracotta-pale:    #f3e8e2;   // madera muy lavada: fondos del hero y #autor
+
+// Neutros — tintados hacia la paleta, nunca grises puros
+$cream:              #faf8f5;   // fondo principal (papel)
+$black:              #1a232d;   // texto: negro tintado del azul de la portada
+$white:              #fff;
+$secondary:          $navy;     // alias para Bootstrap
 
 // ─── Bootstrap overrides (must come before import) ────────────────────────────
 $font-size-base:     1rem;

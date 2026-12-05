@@ -38,7 +38,7 @@
 
 {{ if .IsHome }}
   {{ $bookImg := "" }}
-  {{ with resources.Get "img/portada.jpeg" }}
+  {{ with resources.Get "img/portada.png" }}
     {{ with .Resize "600x webp q80 lanczos" }}{{ $bookImg = .Permalink }}{{ end }}
   {{ end }}
   {{ $book := dict

@@ -2,33 +2,38 @@
 
 Guía de diseño visual del sitio. Para la arquitectura técnica, consulta [ARCHITECTURE.md](ARCHITECTURE.md).
 
-Estética: **editorial cálida**. Sensación de papel y libro de no-ficción de negocio, con calidez humana (terracota) sobre una base de credibilidad profesional (navy). Evita deliberadamente el frío corporativo (azul+gris) y el "AI slop" (gradientes morados, azul SaaS).
+Estética: **editorial cálida**. Sensación de papel y libro de no-ficción de negocio, con calidez humana (terracota y la madera de las piezas) sobre una base de credibilidad profesional (el azul de la portada). Evita deliberadamente el frío corporativo (azul+gris) y el "AI slop" (gradientes morados, azul SaaS).
 
 ### Concepto: el tangram
 
-La portada del libro (opción 01, `assets/Portada_Efectivos_Revision01.pdf`) parte del tangram: siete piezas que, **sin cambiar su forma**, se organizan de distintas maneras para crear múltiples figuras. Es la metáfora del libro: cada persona aporta un valor único; la efectividad consiste en aprovechar sus fortalezas y alinearlas hacia un objetivo común.
+La portada del libro (`assets/img/portada.png`) parte del tangram: siete piezas que, **sin cambiar su forma**, se organizan de distintas maneras para crear múltiples figuras. Es la metáfora del libro: cada persona aporta un valor único; la efectividad consiste en aprovechar sus fortalezas y alinearlas hacia un objetivo común.
 
-En la web el concepto se traslada **solo a través de la propia portada y del color** (azul tinta, papel blanco, rosa cerámico), con fondos planos sin degradados. No se dibujan piezas de tangram en CSS/SVG: se probó y no aportaba.
+En la web el concepto se traslada **solo a través de la propia portada y del color** (azul de la cubierta, madera clara de las piezas), con fondos planos sin degradados. No se dibujan piezas de tangram en CSS/SVG: se probó y no aportaba.
 
 ---
 
 ## Paleta
 
-Tokens definidos en `assets/scss/main.scss`.
+Tokens definidos en `assets/scss/main.scss`. **Dos familias y nada más, ambas sacadas de la portada**:
+
+- **Azul** (tono ≈208°): el fondo de la cubierta. Estructura y autoridad. Hay **un solo azul** en todo el sitio, en cuatro intensidades; no introduzcas otros navys.
+- **Cálidos** (tono ≈17–25°): el terracota (acento) y la madera de las piezas (atmósfera).
+
+Ambas familias son casi complementarias: el azul ordena, lo cálido da vida. Los neutros van tintados hacia ellas, nunca grises puros.
 
 | Token | Hex | Rol |
 |---|---|---|
+| `$navy-deep` | `#0a2238` | Fondo del footer, sombras (`rgba($navy-deep, …)`) |
+| `$navy` | `#17334c` | **Tinta.** Titulares, texto de marca, título del hero, menú. `$secondary` es un alias suyo |
+| `$navy-mid` | `#244b67` | **Superficies azules.** Índice `#libro-contenido`, tarjeta de `#newsletter`, botón `.resource-link`, duotono de la biblioteca |
+| `$navy-light` | `#2c5e7f` | Luz central de la portada. Reservado para hover sobre superficies azules |
 | `$primary` (terracota) | `#aa4c26` | **Acento.** Calidez, lo humano del liderazgo |
-| `$secondary` (navy) | `#1B2E4B` | Estructura, autoridad, confianza |
-| `$cream` | `#faf8f5` | Fondo principal (sensación papel) |
-| `$navy-cover` | `#0b3a5e` | Azul tinta del título de la portada. Mundo del libro (título hero, sección de temas) |
-| `$tile` | `#ecdad2` | Cerámica rosada de las piezas del tangram. Apoyo cálido (sustituye al antiguo beige) |
+| `$terracotta-light` | `#c8694a` | Hover de enlaces sobre el footer |
+| `$tile` | `#e2d2c6` | Madera clara de las piezas. Soporte tras la portada; acento sobre superficies azules |
 | `$tile-dark` | `#d6bcaf` | Bordes/marcos sobre tile, cara en sombra de la pieza |
-| `$paper` | `#fdfcfb` | Blanco de la portada: fondo del hero |
-| `$black` | `#1a1a1a` | Texto cuerpo |
-| `$navy-deep` | `#0a2238` | Sombras, gradiente de la sección oscura, fondo del footer |
-| `$terracotta-light` | `#c8694a` | Terracota más claro para texto/enlaces sobre fondo oscuro (mejor contraste que `$primary`) |
-| `$terracotta-pale` | `#f3e8e2` | Terracota muy desaturado (lavados/fondos sutiles) |
+| `$terracotta-pale` | `#f3e8e2` | Madera muy lavada: fondo del hero y de `#autor` |
+| `$cream` | `#faf8f5` | Fondo principal (sensación papel) |
+| `$black` | `#1a232d` | Texto cuerpo: negro tintado del azul de la portada |
 
 ### Regla de oro del acento
 
@@ -40,14 +45,16 @@ El terracota es **acento, no color base**. Si aparece en todo, deja de ser acent
 - Estados activos/hover (p. ej. hover de enlaces y botones)
 - Enlaces
 
+**Excepción: sobre superficies azules (`$navy-mid`)** —el índice y la tarjeta de la newsletter— el terracota no alcanza contraste como texto (≈2.5:1). Ahí el acento textual es la madera de las piezas (`$tile`, 6.3:1): labels, números de parte y capítulo, guiones. El terracota sí puede aparecer como **relleno** (botón con texto blanco, 5.6:1) o borde.
+
 **No** lo uses para elementos repetidos en masa (viñetas de listas, bordes de todas las tarjetas a la vez). Para esos casos usa la cerámica (`$tile`) translúcida — aporta calidez sin saturar.
 
-### La cerámica da atmósfera
+### La madera de las piezas da atmósfera
 
-`$tile` (y su versión más lavada `$terracotta-pale`) es el color de las piezas de la portada. Úsalo para romper la alternancia papel↔navy:
-- Fondo de la sección `#autor` (`$terracotta-pale`)
+`$tile` (y su versión más lavada `$terracotta-pale`) es el color de las piezas de la portada. Úsalo para romper la alternancia papel↔azul:
+- Fondo del hero `#libro` y de la sección `#autor` (`$terracotta-pale`)
 - Bloque de soporte tras la portada del libro en el hero
-- Viñetas y detalles cálidos sobre fondos oscuros (`rgba($tile, 0.6)`)
+- Acento y detalles cálidos sobre el azul del índice
 
 ---
 
@@ -56,17 +63,17 @@ El terracota es **acento, no color base**. Si aparece en todo, deja de ser acent
 Las secciones alternan fondos para crear ritmo vertical:
 
 ```
-hero #libro             → papel blanco ($paper), plano (como la cubierta)
-#libro-contenido        → azul tinta ($navy-cover), plano: índice del libro por partes
+hero #libro             → $terracotta-pale (tono claro de las piezas), plano: la portada azul destaca como objeto
+#libro-contenido        → azul de la portada ($navy-mid), plano: índice del libro por partes
 #resources-summary      → blanco (#fff) / #resources-detail → cream
-#newsletter             → cream, con tarjeta interior navy
+#newsletter             → cream, con tarjeta interior $navy-mid (el mismo azul del índice)
 #autor                  → $terracotta-pale (cerámica lavada)
-.site-footer            → navy profundo, con borde superior terracota de 3px
+.site-footer            → $navy-deep (el azul de la portada en su tono más oscuro), borde superior terracota de 3px
 ```
 
-El hero replica la cubierta (papel blanco, título azul tinta, soporte rosa cerámico tras el libro); la sección del índice pasa al azul tinta del título. Mantén la alternancia y evita dos fondos iguales seguidos.
+El hero invierte la cubierta (piezas claras de fondo, título en la tinta azul `$navy`, soporte de madera tras el libro) para que la portada azul contraste; el índice entra en el azul de la cubierta. Se probó el hero en azul: la portada se fundía con el fondo. Mantén la alternancia y evita dos fondos iguales seguidos.
 
-El **footer** (navy profundo, borde superior terracota) cierra la página: tras la cerámica de `#autor` el salto a oscuro da un cierre con peso. El azul tinta de la sección de temas y el navy profundo del footer enmarcan el contenido.
+El **footer** (`$navy-deep`, borde superior terracota) cierra la página: tras la cerámica de `#autor` el salto a oscuro da un cierre con peso. El azul del índice y el del footer son el mismo color en dos intensidades: enmarcan el contenido sin competir entre sí.
 
 ---
 
@@ -77,7 +84,7 @@ El **footer** (navy profundo, borde superior terracota) cierra la página: tras 
 | Titulares (h1–h6) | **Aleo** (serif) | weight 700–800, `letter-spacing: -0.02em` en grandes |
 | Cuerpo | **Mulish** (sans) | `line-height: 1.75`, base ~1.05rem |
 | Labels / overline | Mulish | 0.68–0.7rem, weight 800, `letter-spacing: 0.18em`, mayúsculas, color terracota |
-| Título del libro (hero) | **Mulish 900** (`$font-display`) | Eco de Avenir Black de la cubierta. Mayúsculas, `$navy-cover`, `line-height: 0.9`. Solo para "EFECTIVOS" |
+| Título del libro (hero) | **Mulish 900** (`$font-display`) | Eco de Avenir Black de la cubierta. Mayúsculas, `$navy`, `letter-spacing: 0.06em`, `line-height: 0.9`. Tamaño fijado por breakpoint para que quepa en su columna (mide ≈6.2em de ancho). Solo para "EFECTIVOS" |
 | Subtítulo serif (hero), títulos y preguntas del índice | **Crimson Pro** (`$font-serif-cover`) | Eco de Minion Pro de la cubierta. "gestionar equipos" en cursiva terracota |
 
 Carga vía Google Fonts CDN (ver `head/css.html`). **Crimson Pro y Mulish 900 en mayúsculas son exclusivas del bloque del libro** (mundo de la portada); el resto del sitio mantiene Aleo + Mulish, en línea con el logotipo.
@@ -86,7 +93,16 @@ Carga vía Google Fonts CDN (ver `head/css.html`). **Crimson Pro y Mulish 900 en
 
 ## Contraste y accesibilidad
 
-Texto claro sobre navy: **no bajes de `rgba(#fff, 0.72)`** para texto pequeño (< 1rem). Por debajo de ~0.7 el contraste cae bajo AA. Patrón aplicado en el índice de `#libro-contenido` (capítulos 0.82, preguntas 0.86) y el párrafo de `#newsletter` (0.72).
+Mínimos para texto pequeño (< 1rem), todos ≥ 4.5:1 (AA):
+
+| Texto | Sobre | Mínimo |
+|---|---|---|
+| `rgba(#fff, …)` | `$navy-mid` | 0.72 (índice: capítulos 0.84, preguntas 0.88; newsletter 0.8) |
+| `rgba($cream, …)` | `$navy-deep` (footer) | 0.6 |
+| `rgba($black, …)` | blanco / cream / `$terracotta-pale` | 0.66 |
+| `rgba($navy, …)` | cream / `$terracotta-pale` | 0.7 |
+| `$tile` | `$navy-mid` | sólido (6.3:1) |
+| `$primary` | claros | sólido (≈4.6–5.6:1) |
 
 > Las advertencias de `color-contrast` al compilar provienen de los botones de Bootstrap (`#198754`, `#dc3545`), no del diseño propio.
 
@@ -95,10 +111,10 @@ Texto claro sobre navy: **no bajes de `rgba(#fff, 0.72)`** para texto pequeño (
 ## Forma y profundidad
 
 - **Sin esquinas redondeadas** por defecto: `$enable-rounded: false`, `$radius: 0`. Aspecto editorial/anguloso. Excepción puntual: el `border-radius: 6px` del `.availability-badge`.
-- **Sombras** sobre fondos claros: tintadas en navy (`rgba($navy-cover, …)`), no negro.
-- **Marcos decorativos**: bloque `$tile` desplazado tras la portada (`#libro .cover-col::before`) y marco con borde tras la foto del autor. Patrón de "objeto sobre soporte".
+- **Sombras**: tintadas con el azul de la portada (`rgba($navy, …)` o `rgba($navy-deep, …)`), nunca negro.
+- **Marcos decorativos**: bloque `$tile` (madera de las piezas) desplazado tras la portada (`#libro .cover-col::before`) y marco con borde tras la foto del autor. Patrón de "objeto sobre soporte".
 - **Hover de portada/foto**: `translateY(-6px)` con transición suave.
-- **Duotono navy en las tarjetas de la biblioteca** (`a.book-item .cover-wrap::after`): en reposo las portadas se tiñen de navy (`mix-blend-mode: color`, opacidad 0.92) para que la rejilla luzca cohesionada con la paleta y no como un collage de colores dispares. Al hover/focus el velo se desvanece y revela el color real de la portada, que sube `translateY(-4px)`. **Las portadas en la página de detalle (`#resource-detail`) van a todo color, sin duotono** — ahí la portada es protagonista, no parte de una rejilla.
+- **Duotono azul en las tarjetas de la biblioteca** (`a.book-item .cover-wrap::after`): en reposo las portadas se tiñen de `$navy-mid`, el azul de la portada del libro, (`mix-blend-mode: color`, opacidad 0.92) para que la rejilla luzca cohesionada con la paleta y no como un collage de colores dispares. Al hover/focus el velo se desvanece y revela el color real de la portada, que sube `translateY(-4px)`. **Las portadas en la página de detalle (`#resource-detail`) van a todo color, sin duotono** — ahí la portada es protagonista, no parte de una rejilla.
 
 ---
 
@@ -116,5 +132,6 @@ Solo CSS (no hay JS). Comedido:
 1. Usa los tokens de `main.scss`, nunca hardcodees hex nuevos sin justificarlos aquí.
 2. Respeta la regla del acento: terracota selectivo, cerámica (`$tile`) para calidez de relleno.
 3. Mantén la alternancia de fondos.
-4. Texto claro sobre oscuro: mínimo `rgba(#fff, 0.72)`.
-5. Crea un `.scss` por sección e impórtalo en `main.scss` (ver ARCHITECTURE.md).
+4. Contraste: respeta los mínimos de la tabla de accesibilidad.
+5. Un solo azul: usa la rampa `$navy-*`; no añadas otros azules.
+6. Crea un `.scss` por sección e impórtalo en `main.scss` (ver ARCHITECTURE.md).

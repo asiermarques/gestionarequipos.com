@@ -48,7 +48,7 @@
       object-fit: cover;
       border-radius: 50%;
       filter: grayscale(20%) contrast(1.05);
-      box-shadow: 0 8px 24px rgba(#0f1e32, 0.14);
+      box-shadow: 0 8px 24px rgba($navy-deep, 0.14);
 
       @include media-breakpoint-up(lg) {
         width: 100%;
@@ -63,7 +63,7 @@
 
   .author-name {
     font-size: clamp(1.3rem, 3vw, 1.8rem);
-    color: $secondary;
+    color: $navy;
     margin-bottom: 0.2rem;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -74,7 +74,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba($secondary, 0.45);
+    color: rgba($navy, 0.7);
     margin-bottom: 1.75rem;
   }
 
@@ -96,7 +96,7 @@
     .link-label {
       font-size: 0.78rem;
       font-weight: 600;
-      color: rgba($secondary, 0.5);
+      color: rgba($navy, 0.7);
       margin-right: 0.25rem;
     }
 
@@ -106,15 +106,15 @@
       justify-content: center;
       width: 36px;
       height: 36px;
-      border: 1.5px solid rgba($secondary, 0.22);
-      color: $secondary;
+      border: 1.5px solid rgba($navy, 0.22);
+      color: $navy;
       transition: border-color 0.2s, background 0.2s, color 0.2s;
 
       svg { width: 15px; height: 15px; }
 
       &:hover {
-        background: $secondary;
-        border-color: $secondary;
+        background: $navy;
+        border-color: $navy;
         color: #fff;
       }
     }

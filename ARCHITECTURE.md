@@ -161,18 +161,24 @@ Defined in `assets/scss/main.scss`:
 
 ```scss
 // Color
-$black:            #1a1a1a;
+// Blue — one ramp, taken from the book cover
+$navy-deep:        #0a2238;   // footer, shadows
+$navy:             #17334c;   // ink: headings, hero title, brand text
+$navy-mid:         #244b67;   // blue surfaces: index, newsletter card, button, duotone
+$navy-light:       #2c5e7f;   // cover's central light (hover on blue)
+
+// Warm — terracotta accent + wood of the tangram pieces
 $primary:          #aa4c26;   // terracotta (accent)
-$secondary:        #1B2E4B;   // navy
-$white:            #f7f6f7;
-$tile:             #ecdad2;    // ceramic tangram pieces (cover)
-$tile-dark:        #d6bcaf;
-$paper:            #fdfcfb;    // cover white (hero)
-$cream:            #faf8f5;    // main background
-$navy-cover:       #0b3a5e;    // cover title ink
-$navy-deep:        #0a2238;
 $terracotta-light: #c8694a;
-$terracotta-pale:  #f3e8e2;
+$tile:             #e2d2c6;   // light wood of the pieces
+$tile-dark:        #d6bcaf;
+$terracotta-pale:  #f3e8e2;   // hero and #autor background
+
+// Neutrals — tinted toward the palette
+$cream:            #faf8f5;   // main background
+$black:            #1a232d;   // body text, blue-tinted
+$white:            #fff;
+$secondary:        $navy;     // Bootstrap alias
 
 // Type
 $font-size-base:       1rem;

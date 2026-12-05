@@ -2,7 +2,7 @@
 #newsletter {
   padding: 3rem 0;
   background: $cream;
-  border-top: 1px solid rgba($secondary, 0.1);
+  border-top: 1px solid rgba($navy, 0.1);
 
   @include media-breakpoint-up(lg) { padding: 4rem 0; }
 
@@ -11,7 +11,7 @@
     flex-direction: column; // mobile: stacked
     gap: 1.75rem;
     padding: 2rem 1.5rem;
-    background: $secondary;
+    background: $navy-mid;
     border-left: 4px solid $primary;
     position: relative;
     overflow: hidden;
@@ -30,7 +30,7 @@
     font-weight: 800;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: $primary;
+    color: $tile; // el terracota no contrasta sobre el azul
     display: block;
     margin-bottom: 0.6rem;
   }
@@ -44,7 +44,7 @@
   }
 
   p {
-    color: rgba(#fff, 0.72);
+    color: rgba(#fff, 0.8);
     font-size: 0.9rem;
     line-height: 1.6;
     margin: 0;
